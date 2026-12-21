@@ -1,6 +1,6 @@
 // ELEMENTAL REALM — static game data: schools, elements, fusion recipes
 
-export const CAPACITY = 250;
+export const CAPACITY = 350;
 
 /* ------------------------------------------------------------------ */
 /*  Schools (combat archetypes)                                        */
@@ -542,13 +542,135 @@ const ASCENDANT_FUSIONS = [
 ];
 
 /* ------------------------------------------------------------------ */
+/*  Mythic fusions (expanded realm) — 102                              */
+/* ------------------------------------------------------------------ */
+const MYTHIC_FUSIONS = [
+  // Magic
+  ['magic', 'fire', 'Spellfire', 'arcane', 4],
+  ['magic', 'water', 'Mana Tide', 'arcane', 4],
+  ['magic', 'earth', 'Runestone', 'arcane', 4],
+  ['magic', 'air', 'Mirage', 'arcane', 4],
+  ['magic', 'light', 'Lumina', 'fae', 4],
+  ['magic', 'dark', 'Witchlight', 'arcane', 4],
+  ['magic', 'life', 'Animancy', 'arcane', 4],
+  ['magic', 'death', 'Necromancy', 'arcane', 4],
+  ['magic', 'sound', 'Incantation', 'arcane', 4],
+  ['magic', 'strength', 'Spellblade', 'arcane', 4],
+  ['magic', 'chaos', 'Wild Magic', 'chaos', 5],
+  ['magic', 'void', 'Voidweave', 'arcane', 5],
+  ['magic', 'space', 'Astral', 'cosmic', 5],
+  ['magic', 'creation', 'First Spell', 'origin', 6],
+  ['magic', 'balance', 'Symmetry', 'equilibrium', 6],
+  // Fairy
+  ['fairy', 'fire', 'Will-o-Wisp', 'fae', 4],
+  ['fairy', 'water', 'Naiad', 'fae', 4],
+  ['fairy', 'plant', 'Faebloom', 'fae', 4],
+  ['fairy', 'air', 'Sylph', 'fae', 4],
+  ['fairy', 'life', 'Dryad', 'fae', 4],
+  ['fairy', 'dark', 'Unseelie', 'fae', 4],
+  ['fairy', 'destruction', 'Banshee', 'fae', 6],
+  // Bug
+  ['bug', 'fire', 'Firefly', 'swarm', 4],
+  ['bug', 'water', 'Dragonfly', 'swarm', 4],
+  ['bug', 'earth', 'Termite', 'swarm', 4],
+  ['bug', 'plant', 'Mantis', 'swarm', 4],
+  ['bug', 'death', 'Locust', 'swarm', 4],
+  ['bug', 'metal', 'Scarab', 'swarm', 5],
+  ['bug', 'nightmare', 'Webweaver', 'swarm', 5],
+  ['bug', 'creation', 'Metamorphosis', 'swarm', 6],
+  // Gravity
+  ['gravity', 'fire', 'Sunfall', 'gravity', 5],
+  ['gravity', 'water', 'Undertow', 'gravity', 5],
+  ['gravity', 'earth', 'Tectonic', 'gravity', 5],
+  ['gravity', 'air', 'Pressure', 'gravity', 5],
+  ['gravity', 'light', 'Lightwell', 'gravity', 5],
+  ['gravity', 'dark', 'Black Star', 'cosmic', 5],
+  ['gravity', 'metal', 'Density', 'gravity', 5],
+  ['gravity', 'strength', 'G-Force', 'gravity', 5],
+  ['gravity', 'destruction', 'Implosion', 'ruin', 7],
+  ['gravity', 'energy', 'Starpull', 'gravity', 5],
+  // Time
+  ['time', 'fire', 'Pyroclock', 'chrono', 5],
+  ['time', 'water', 'Tideclock', 'chrono', 5],
+  ['time', 'plant', 'Perennial', 'chrono', 5],
+  ['time', 'earth', 'Fossil', 'chrono', 5],
+  ['time', 'air', 'Zephyr', 'chrono', 5],
+  ['time', 'life', 'Ageless', 'chrono', 5],
+  ['time', 'death', 'Epitaph', 'chrono', 5],
+  ['time', 'sound', 'Metronome', 'chrono', 5],
+  ['time', 'light', 'Solstice', 'chrono', 5],
+  ['time', 'dark', 'Midnight', 'chrono', 5],
+  ['time', 'creation', 'First Moment', 'origin', 7],
+  ['time', 'balance', 'Rhythm', 'equilibrium', 7],
+  // Space
+  ['space', 'water', 'Starwater', 'cosmic', 5],
+  ['space', 'light', 'Starlight', 'cosmic', 5],
+  ['space', 'dark', 'Dark Matter', 'cosmic', 5],
+  ['space', 'metal', 'Starforged', 'cosmic', 5],
+  ['space', 'sound', 'Pulsar', 'cosmic', 5],
+  ['space', 'life', 'Starseed', 'cosmic', 5],
+  ['space', 'destruction', 'Supernova', 'cosmic', 7],
+  ['space', 'balance', 'Orbit', 'cosmic', 7],
+  ['space', 'air', 'Vacuum', 'cosmic', 5],
+  // Creation
+  ['creation', 'water', 'Wellspring', 'origin', 6],
+  ['creation', 'earth', 'Worldseed', 'origin', 6],
+  ['creation', 'air', 'Inspiration', 'origin', 6],
+  ['creation', 'fire', 'First Flame', 'origin', 6],
+  ['creation', 'life', 'Quickening', 'origin', 6],
+  ['creation', 'sound', 'Worldnote', 'origin', 6],
+  // Destruction
+  ['destruction', 'earth', 'Fracture', 'ruin', 6],
+  ['destruction', 'water', 'Deluge', 'ruin', 6],
+  ['destruction', 'air', 'Ruinwind', 'ruin', 6],
+  ['destruction', 'dark', 'Extinction', 'ruin', 6],
+  // Balance
+  ['balance', 'fire', 'Tempering', 'equilibrium', 6],
+  ['balance', 'water', 'Karma', 'equilibrium', 6],
+  ['balance', 'earth', 'Meridian', 'equilibrium', 6],
+  ['balance', 'air', 'Libra', 'equilibrium', 6],
+  ['balance', 'dark', 'Syzygy', 'equilibrium', 6],
+  ['balance', 'death', 'Reckoning', 'equilibrium', 6],
+  // Magic + unique
+  ['magic', 'metal', 'Mithril', 'arcane', 5],
+  ['magic', 'illusion', 'Glamour', 'psyche', 5],
+  ['magic', 'power', 'Spellpower', 'force', 5],
+  ['magic', 'vision', 'Scrying', 'psyche', 5],
+  ['magic', 'technology', 'Technomancy', 'tech', 5],
+  ['magic', 'reaper', 'Soulbind', 'reaper', 5],
+  // Fairy + unique
+  ['fairy', 'illusion', 'Seelie', 'fae', 5],
+  ['fairy', 'nightmare', 'Dreamweaver', 'fae', 5],
+  ['fairy', 'reaper', 'Faeharvest', 'fae', 5],
+  // Bug + unique
+  ['bug', 'technology', 'Nanite', 'tech', 5],
+  ['bug', 'chaos', 'Swarmstorm', 'swarm', 5],
+  // Legendary + unique
+  ['gravity', 'technology', 'Graviton', 'gravity', 5],
+  ['time', 'illusion', 'Deja Vu', 'psyche', 5],
+  ['time', 'technology', 'Clockwork', 'tech', 5],
+  ['time', 'nightmare', 'Sleepless', 'chrono', 5],
+  ['space', 'technology', 'Satellite', 'tech', 5],
+  ['space', 'vision', 'Cosmovision', 'cosmic', 5],
+  ['space', 'chaos', 'Riftstorm', 'cosmic', 5],
+  // Transcendental + unique
+  ['creation', 'metal', 'Transmutation', 'origin', 6],
+  ['creation', 'technology', 'Simulation', 'tech', 7],
+  ['creation', 'illusion', 'Daydream', 'origin', 6],
+  ['destruction', 'metal', 'Corrosion', 'ruin', 6],
+  ['destruction', 'technology', 'Disruptor', 'ruin', 6],
+  ['destruction', 'chaos', 'Ragnarok', 'ruin', 7],
+  ['balance', 'chaos', 'Kismet', 'equilibrium', 7],
+];
+
+/* ------------------------------------------------------------------ */
 /*  Build the element registry                                         */
 /* ------------------------------------------------------------------ */
 export const ALL_ELEMENTS = [];
 export const ELEMENT_MAP = new Map();
 export const RECIPES = new Map(); // "a+b" sorted -> element
 
-const TIER_ORDER = { starter: 0, shop1: 1, shop2: 2, shop3: 3, unique: 4, magic: 5, legendary: 6, transcendental: 7, fusion: 8, apex: 9, uniqueFusion: 10 };
+const TIER_ORDER = { starter: 0, shop1: 1, shop2: 2, shop3: 3, unique: 4, magic: 5, legendary: 6, transcendental: 7, fusion: 8, apex: 9, uniqueFusion: 10, mythic: 11 };
 
 export const CATEGORIES = [
   { key: 'starter', label: 'Starter Elements', desc: 'Your first bond. Choose one to begin your journey.' },
@@ -562,6 +684,7 @@ export const CATEGORIES = [
   { key: 'fusion', label: 'Fusion Elements', desc: 'Created in the Fusion Forge' },
   { key: 'uniqueFusion', label: 'Unique Fusions', desc: 'Unique elements fused with base elements' },
   { key: 'apex', label: 'Apex Elements', desc: 'Fusion elements fused into legends' },
+  { key: 'mythic', label: 'Mythic Elements', desc: 'Advanced fusions of the expanded realm' },
 ];
 
 function hashStr(s) {
@@ -689,6 +812,29 @@ for (const [a, b, name, school, gems, desc] of ASCENDANT_FUSIONS) {
   });
 }
 
+// Mythic fusions (expanded realm)
+const MYTHIC_TIER_BONUS = {
+  starter: [0, 0], shop1: [6, 1], shop2: [10, 2], shop3: [14, 3],
+  unique: [18, 4], magic: [22, 5], legendary: [28, 6.5], transcendental: [34, 8],
+  fusion: [24, 5.5], uniqueFusion: [24, 5.5], apex: [30, 7],
+};
+for (const [a, b, name, school, gems] of MYTHIC_FUSIONS) {
+  const A = ELEMENT_MAP.get(a), B = ELEMENT_MAP.get(b);
+  if (!A || !B) { console.warn('Missing mythic ingredient', a, b, name); continue; }
+  const id = name.toLowerCase().replace(/[^a-z]/g, '');
+  const bonusA = MYTHIC_TIER_BONUS[A.tier] || [20, 4.5];
+  const bonusB = MYTHIC_TIER_BONUS[B.tier] || [20, 4.5];
+  const hpBonus = Math.round((bonusA[0] + bonusB[0]) / 2) + 16;
+  const powerBonus = Math.round((((bonusA[1] + bonusB[1]) / 2) + 3.5) * 10) / 10;
+  addElement({
+    id, name, tier: 'mythic', school, gems,
+    desc: `A mythic convergence of ${A.name} and ${B.name}, whispered of in the Holder's Codex.`,
+    color: mixColor(A.color, B.color, 0.5),
+    color2: mixColor(A.color2, B.color2, 0.5),
+    hpBonus, powerBonus, recipe: [a, b],
+  });
+}
+
 // Recipes index
 for (const el of ALL_ELEMENTS) {
   if (el.recipe) {
@@ -702,7 +848,7 @@ export function getElement(id) { return ELEMENT_MAP.get(id) || null; }
 
 export const ELEMENT_COUNT = ALL_ELEMENTS.length;
 export const PURCHASABLE = ALL_ELEMENTS.filter(e => ['starter', 'shop1', 'shop2', 'shop3', 'unique', 'magic', 'legendary', 'transcendental'].includes(e.tier));
-export const FUSION_ELEMENTS = ALL_ELEMENTS.filter(e => ['fusion', 'uniqueFusion', 'apex'].includes(e.tier));
+export const FUSION_ELEMENTS = ALL_ELEMENTS.filter(e => ['fusion', 'uniqueFusion', 'apex', 'mythic'].includes(e.tier));
 
 /* ------------------------------------------------------------------ */
 /*  Combat advantage chart                                             */

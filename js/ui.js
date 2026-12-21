@@ -7,7 +7,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const TIER_LABEL = {
   starter: 'Starter', shop1: 'Lesser', shop2: 'Greater', shop3: 'Prime',
   unique: 'Unique', magic: 'Magical', legendary: 'Legendary', transcendental: 'Transcendental',
-  fusion: 'Fusion', uniqueFusion: 'Unique Fusion', apex: 'Apex',
+  fusion: 'Fusion', uniqueFusion: 'Unique Fusion', apex: 'Apex', mythic: 'Mythic',
 };
 export const KIND_LABEL = {
   attack: 'Strike', stun: 'Control', drain: 'Drain', debuff: 'Weaken', wild: 'Chaos',
@@ -180,7 +180,7 @@ export function fusionBody(state, ownedEls, sel, recipe, available) {
     <div>
       <div class="section-head" style="margin-top:2px"><h3>Ready to fuse</h3><span>${available.length} available</span></div>
       <div class="fusion-list">${list}</div>
-      <div class="note" style="margin-top:10px">Fusions forged: <b>${state.owned.filter(id => D.FUSION_ELEMENTS.some(f => f.id === id)).length}</b> / ${D.FUSION_ELEMENTS.length} · Fusion elements can be fused again into Apex legends, and Magical, Legendary and Transcendental elements unlock Ascendant fusions.</div>
+      <div class="note" style="margin-top:10px">Fusions forged: <b>${state.owned.filter(id => D.FUSION_ELEMENTS.some(f => f.id === id)).length}</b> / ${D.FUSION_ELEMENTS.length} · Fusion elements can be fused again into Apex legends, and Magical, Legendary and Transcendental elements unlock Ascendant and Mythic fusions.</div>
     </div>
   </div>`;
 }
@@ -436,7 +436,7 @@ export function helpBody(state) {
     <div class="stat-box" style="text-align:left"><small>Legendary</small><b style="font-size:12px">Gravity · Time · Space — 800 Essency each</b></div>
     <div class="stat-box" style="text-align:left"><small>Transcendental</small><b style="font-size:12px">Creation · Destruction · Balance — 1,500 Essency each</b></div>
   </div>
-  <div class="note" style="margin-bottom:10px">The realm holds <b>${D.ELEMENT_COUNT} elements</b> and you can hold up to <b>${D.CAPACITY}</b> of them. ${D.FUSION_ELEMENTS.length} are forged through fusion — base pairs, unique fusions, Apex legends and Ascendant combinations of Magical, Legendary and Transcendental elements.</div>
+  <div class="note" style="margin-bottom:10px">The realm holds <b>${D.ELEMENT_COUNT} elements</b> and you can hold up to <b>${D.CAPACITY}</b> of them. ${D.FUSION_ELEMENTS.length} are forged through fusion — base pairs, unique fusions, Apex legends, Ascendant combinations, and Mythic convergences of the expanded realm.</div>
   <div class="section-head"><h3>Essency &amp; Gems</h3><span>Two currencies</span></div>
   <ul class="help-list">
     <li><b>Essency</b> — won by defeating elemental foes in the <b>Wild Rift</b> and duels in the Public Arena. Used to bind shop elements.</li>
@@ -445,7 +445,7 @@ export function helpBody(state) {
   <div class="section-head"><h3>Fusion</h3><span>Costs Gems, keeps ingredients</span></div>
   <ul class="help-list">
     <li>Pick any two bound elements in the <b>Fusion Forge</b>. If they resonate, you forge a new element for <b>1–9 Gems</b>.</li>
-    <li>Both ingredients stay in your collection. Fusion elements can be fused again into Apex legends.</li>
+    <li>Both ingredients stay in your collection. Fusion elements can be fused again into Apex legends, and special pairings with Magical, Legendary and Transcendental elements unlock Ascendant and Mythic fusions.</li>
     <li>The Codex lists every recipe and shows which fusions are ready.</li>
   </ul>
   <div class="section-head"><h3>Combat</h3><span>Real-time duels</span></div>

@@ -643,7 +643,7 @@ export class Game {
     else if (r < 0.78) pool = basePool;
     else if (r < 0.93) pool = D.FUSION_ELEMENTS.filter(e => e.tier === 'fusion');
     else if (r < 0.975) pool = D.FUSION_ELEMENTS.filter(e => e.tier === 'apex');
-    else pool = D.ALL_ELEMENTS.filter(e => ['unique', 'uniqueFusion', 'magic', 'legendary', 'transcendental'].includes(e.tier));
+    else pool = D.ALL_ELEMENTS.filter(e => ['unique', 'uniqueFusion', 'magic', 'legendary', 'transcendental', 'mythic'].includes(e.tier));
     return pick(pool.length ? pool : basePool);
   }
 
