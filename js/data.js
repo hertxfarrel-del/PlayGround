@@ -517,6 +517,31 @@ const APEX_FUSIONS = [
 ];
 
 /* ------------------------------------------------------------------ */
+/*  Ascendant fusions (new magical / legendary / transcendental) — 15  */
+/* ------------------------------------------------------------------ */
+const ASCENDANT_FUSIONS = [
+  // Magical trio
+  ['magic', 'fairy', 'Enchantment', 'arcane', 4, 'A whispered spell woven into a living charm — magic and fae grace made one.'],
+  ['magic', 'bug', 'Hexswarm', 'swarm', 4, 'A thousand tiny wings humming one curse. The swarm remembers every rune.'],
+  ['fairy', 'bug', 'Glimmerwing', 'fae', 4, 'Dust of starlit pollen shed from wings too bright to look upon.'],
+  // Legendary trio
+  ['gravity', 'time', 'Spacetime', 'gravity', 6, 'Where gravity bends, time follows — one fabric, two names.'],
+  ['gravity', 'space', 'Galaxy', 'cosmic', 6, 'A spiral of stars caught in gravity\'s patient hand.'],
+  ['time', 'space', 'Wormhole', 'cosmic', 6, 'Two far places folded together, and a door that should not exist.'],
+  // Transcendental trio
+  ['creation', 'destruction', 'Cataclysm', 'ruin', 8, 'Everything begins and ends in the same breath. The world is remade by its breaking.'],
+  ['creation', 'balance', 'Mandala', 'equilibrium', 8, 'Creation arranged in perfect symmetry, every petal held in balance.'],
+  ['destruction', 'balance', 'Judgment', 'equilibrium', 8, 'The scale tips, and what was broken is weighed against what remains.'],
+  // Cross-tier fusions
+  ['magic', 'gravity', 'Arcane Core', 'arcane', 5, 'A knot of pure magic collapsed under its own impossible weight.'],
+  ['magic', 'time', 'Chronomancy', 'chrono', 5, 'Magic spoken across every tense at once — a spell already answered.'],
+  ['fairy', 'time', 'Everafter', 'fae', 5, 'A fairy-tale that refused to end, folded gently around a moment that never passes.'],
+  ['bug', 'space', 'Hivemind', 'swarm', 5, 'One insect, then a thousand, then a galaxy — a single thought spread across the stars.'],
+  ['creation', 'light', 'Demiurge', 'origin', 7, 'The artisan of worlds, shaping light into law and law into life.'],
+  ['destruction', 'fire', 'Annihilation', 'ruin', 7, 'Fire that burns even ash, leaving nothing but the quiet after.'],
+];
+
+/* ------------------------------------------------------------------ */
 /*  Build the element registry                                         */
 /* ------------------------------------------------------------------ */
 export const ALL_ELEMENTS = [];
@@ -641,6 +666,27 @@ for (const [a, b, name, school] of APEX_FUSIONS) {
   const hpBonus = Math.round((A.hp + B.hp) / 2 - SCHOOLS[school].hp * 0.8);
   const powerBonus = Math.round(((A.power + B.power) / 2 - SCHOOLS[school].power * 0.8) * 10) / 10;
   addElement({ id, name, tier: 'apex', school, desc, gems: gemCost, color: mixColor(A.color, B.color, 0.5), color2: mixColor(A.color2, B.color2, 0.5), hpBonus, powerBonus, recipe: [a, b] });
+}
+
+// Ascendant fusions (magical / legendary / transcendental)
+const ASCENDANT_TIER_BONUS = {
+  starter: [0, 0], shop1: [6, 1], shop2: [10, 2], shop3: [14, 3],
+  unique: [18, 4], magic: [22, 5], legendary: [28, 6.5], transcendental: [34, 8],
+};
+for (const [a, b, name, school, gems, desc] of ASCENDANT_FUSIONS) {
+  const A = ELEMENT_MAP.get(a), B = ELEMENT_MAP.get(b);
+  if (!A || !B) { console.warn('Missing ascendant ingredient', a, b, name); continue; }
+  const id = name.toLowerCase().replace(/[^a-z]/g, '');
+  const bonusA = ASCENDANT_TIER_BONUS[A.tier] || [10, 2];
+  const bonusB = ASCENDANT_TIER_BONUS[B.tier] || [10, 2];
+  const hpBonus = Math.round((bonusA[0] + bonusB[0]) / 2) + 14;
+  const powerBonus = Math.round((((bonusA[1] + bonusB[1]) / 2) + 3) * 10) / 10;
+  addElement({
+    id, name, tier: 'fusion', school, desc, gems,
+    color: mixColor(A.color, B.color, 0.5),
+    color2: mixColor(A.color2, B.color2, 0.5),
+    hpBonus, powerBonus, recipe: [a, b],
+  });
 }
 
 // Recipes index

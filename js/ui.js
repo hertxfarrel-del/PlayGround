@@ -180,7 +180,7 @@ export function fusionBody(state, ownedEls, sel, recipe, available) {
     <div>
       <div class="section-head" style="margin-top:2px"><h3>Ready to fuse</h3><span>${available.length} available</span></div>
       <div class="fusion-list">${list}</div>
-      <div class="note" style="margin-top:10px">Fusions forged: <b>${state.owned.filter(id => D.FUSION_ELEMENTS.some(f => f.id === id)).length}</b> / ${D.FUSION_ELEMENTS.length} · Fusion elements can be fused again into Apex legends.</div>
+      <div class="note" style="margin-top:10px">Fusions forged: <b>${state.owned.filter(id => D.FUSION_ELEMENTS.some(f => f.id === id)).length}</b> / ${D.FUSION_ELEMENTS.length} · Fusion elements can be fused again into Apex legends, and Magical, Legendary and Transcendental elements unlock Ascendant fusions.</div>
     </div>
   </div>`;
 }
@@ -436,7 +436,7 @@ export function helpBody(state) {
     <div class="stat-box" style="text-align:left"><small>Legendary</small><b style="font-size:12px">Gravity · Time · Space — 800 Essency each</b></div>
     <div class="stat-box" style="text-align:left"><small>Transcendental</small><b style="font-size:12px">Creation · Destruction · Balance — 1,500 Essency each</b></div>
   </div>
-  <div class="note" style="margin-bottom:10px">The realm holds <b>${D.ELEMENT_COUNT} elements</b> and you can hold up to <b>${D.CAPACITY}</b> of them. ${D.FUSION_ELEMENTS.length} are forged through fusion — base pairs, unique fusions and Apex legends.</div>
+  <div class="note" style="margin-bottom:10px">The realm holds <b>${D.ELEMENT_COUNT} elements</b> and you can hold up to <b>${D.CAPACITY}</b> of them. ${D.FUSION_ELEMENTS.length} are forged through fusion — base pairs, unique fusions, Apex legends and Ascendant combinations of Magical, Legendary and Transcendental elements.</div>
   <div class="section-head"><h3>Essency &amp; Gems</h3><span>Two currencies</span></div>
   <ul class="help-list">
     <li><b>Essency</b> — won by defeating elemental foes in the <b>Wild Rift</b> and duels in the Public Arena. Used to bind shop elements.</li>
