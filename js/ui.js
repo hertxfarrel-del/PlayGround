@@ -6,7 +6,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 export const TIER_LABEL = {
   starter: 'Starter', shop1: 'Lesser', shop2: 'Greater', shop3: 'Prime',
-  unique: 'Unique', fusion: 'Fusion', uniqueFusion: 'Unique Fusion', apex: 'Apex',
+  unique: 'Unique', magic: 'Magical', legendary: 'Legendary', transcendental: 'Transcendental',
+  fusion: 'Fusion', uniqueFusion: 'Unique Fusion', apex: 'Apex',
 };
 export const KIND_LABEL = {
   attack: 'Strike', stun: 'Control', drain: 'Drain', debuff: 'Weaken', wild: 'Chaos',
@@ -25,6 +26,12 @@ export function priceHtml(el) {
     return `<span class="cost ess">${icon('i-ess')}${fmt(el.cost)}</span>${el.gems > 0 ? `<span class="cost gem">${icon('i-gem')}${el.gems}</span>` : ''}`;
   }
   return `<span class="cost gem">${icon('i-gem')}${el.gems}</span>`;
+}
+export function priceText(el) {
+  const parts = [];
+  if (el.cost > 0) parts.push(`${fmt(el.cost)} Essency`);
+  if (el.gems > 0) parts.push(`${el.gems} Gem${el.gems > 1 ? 's' : ''}`);
+  return parts.join(' + ');
 }
 export function canAfford(state, el) {
   return state.essence >= el.cost && state.gems >= (el.gems || 0);
@@ -68,6 +75,9 @@ export function shopBody(state) {
     { key: 'shop2', title: 'Greater Elements', sub: '500 Essency each' },
     { key: 'shop3', title: 'Prime Elements', sub: '700 Essency each' },
     { key: 'unique', title: 'Unique Elements', sub: '500 Essency + 1 to 9 Gems' },
+    { key: 'magic', title: 'Magical Elements', sub: '100 Gems each' },
+    { key: 'legendary', title: 'Legendary Elements', sub: '800 Essency each' },
+    { key: 'transcendental', title: 'Transcendental Elements', sub: '1,500 Essency each' },
   ];
   const balance = `<div class="shop-balance">
     <div class="bal">
@@ -204,8 +214,9 @@ export function codexBody(state, filter) {
       const forge = canForge(el);
       let sub;
       if (isOwned) sub = `${schoolOf(el).name} · ${TIER_LABEL[el.tier]}`;
-      else if (el.cost > 0) sub = `${fmt(el.cost)} Essency${el.gems ? ` + ${el.gems} Gems` : ''}`;
-      else sub = `Fuse ${el.recipe.map(id => D.getElement(id).name).join(' + ')}`;
+      else if (el.cost > 0) sub = priceText(el);
+      else if (el.recipe) sub = `Fuse ${el.recipe.map(id => D.getElement(id).name).join(' + ')}`;
+      else sub = priceText(el);
       const search = `${el.name} ${schoolOf(el).name} ${TIER_LABEL[el.tier]} ${el.desc}`.toLowerCase();
       const badge = isOwned ? (state.active === el.id ? 'ACTIVE' : 'BOUND') : (forge ? 'READY' : '');
       return `<button class="el-card ${isOwned ? 'owned' : 'locked'}" data-action="detail" data-id="${el.id}" data-search="${esc(search)}">
@@ -239,7 +250,7 @@ export function detailBody(el, state) {
   const s = schoolOf(el);
   const isOwned = state.owned.includes(el.id);
   const isActive = state.active === el.id;
-  const isShop = el.cost > 0;
+  const isShop = !el.recipe && (el.cost > 0 || el.gems > 0);
 
   let action = '';
   if (isOwned) {
@@ -248,8 +259,7 @@ export function detailBody(el, state) {
       : `<button class="btn gold" data-action="equip" data-id="${el.id}">Equip ${esc(el.name)}</button>`;
   } else if (isShop) {
     const afford = canAfford(state, el);
-    const costs = `${fmt(el.cost)} Essency${el.gems ? ` + ${el.gems} Gems` : ''}`;
-    action = `<button class="btn gold" data-action="buy" data-id="${el.id}" ${afford ? '' : 'disabled'}>Bind · ${costs}</button>`;
+    action = `<button class="btn gold" data-action="buy" data-id="${el.id}" ${afford ? '' : 'disabled'}>Bind · ${priceText(el)}</button>`;
   } else {
     const ingredients = el.recipe.every(id => state.owned.includes(id));
     const afford = state.gems >= el.gems;
@@ -422,12 +432,15 @@ export function helpBody(state) {
     <div class="stat-box" style="text-align:left"><small>Greater</small><b style="font-size:12px">Light · Dark · Life — 500 Essency</b></div>
     <div class="stat-box" style="text-align:left"><small>Prime</small><b style="font-size:12px">Strength · Sound · Death — 700 Essency</b></div>
     <div class="stat-box" style="text-align:left;grid-column:span 2"><small>Unique</small><b style="font-size:12px">Metal · Illusion · Power · Oxygen · Chaos · Reaper · Technology · Vision · Nightmare — 500 Essency + 1 to 9 Gems each</b></div>
+    <div class="stat-box" style="text-align:left;grid-column:span 2"><small>Magical</small><b style="font-size:12px">Magic · Fairy · Bug — 100 Gems each</b></div>
+    <div class="stat-box" style="text-align:left"><small>Legendary</small><b style="font-size:12px">Gravity · Time · Space — 800 Essency each</b></div>
+    <div class="stat-box" style="text-align:left"><small>Transcendental</small><b style="font-size:12px">Creation · Destruction · Balance — 1,500 Essency each</b></div>
   </div>
   <div class="note" style="margin-bottom:10px">The realm holds <b>${D.ELEMENT_COUNT} elements</b> and you can hold up to <b>${D.CAPACITY}</b> of them. ${D.FUSION_ELEMENTS.length} are forged through fusion — base pairs, unique fusions and Apex legends.</div>
   <div class="section-head"><h3>Essency &amp; Gems</h3><span>Two currencies</span></div>
   <ul class="help-list">
     <li><b>Essency</b> — won by defeating elemental foes in the <b>Wild Rift</b> and duels in the Public Arena. Used to bind shop elements.</li>
-    <li><b>Gems</b> — rare currency. Dropped by <b>Rare and stronger Wild Rift foes</b> and rewarded by <b>ranked arena wins</b>. Used for Unique elements and all fusions.</li>
+    <li><b>Gems</b> — rare currency. Dropped by <b>Rare and stronger Wild Rift foes</b> and rewarded by <b>ranked arena wins</b>. Used for Unique and Magical elements and all fusions.</li>
   </ul>
   <div class="section-head"><h3>Fusion</h3><span>Costs Gems, keeps ingredients</span></div>
   <ul class="help-list">
