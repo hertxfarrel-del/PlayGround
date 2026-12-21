@@ -167,6 +167,79 @@ export const SCHOOLS = {
       { name: 'Shield Matrix', desc: 'Deploy a hard-light barrier.', mult: 0, cd: 9.5, kind: 'shield', value: 0.36 },
     ],
   },
+  /* ---- magical / legendary / transcendental schools ---- */
+  arcane: {
+    name: 'Arcane', color: '#a56bff', color2: '#ff9ff3', glyph: '✧', affinity: 'energy', hp: 88, power: 13.2,
+    abilities: [
+      { name: 'Arcane Spark', desc: 'A dart of raw magic.', mult: 1.0, cd: 1.0, kind: 'attack' },
+      { name: 'Prismatic Hex', desc: 'Blast and weaken the foe for 5s.', mult: 1.65, cd: 4.2, kind: 'debuff', value: 0.25, dur: 5 },
+      { name: 'Mana Ward', desc: 'Weave a barrier of pure magic.', mult: 0, cd: 9, kind: 'shield', value: 0.34 },
+    ],
+  },
+  fae: {
+    name: 'Fae', color: '#ff9ad5', color2: '#fff0b8', glyph: '❀', affinity: 'light', hp: 86, power: 11.8,
+    abilities: [
+      { name: 'Pixie Spark', desc: 'A flurry of enchanted light.', mult: 1.0, cd: 1.05, kind: 'attack' },
+      { name: 'Enchanted Dust', desc: 'Dazzle the foe and stun them.', mult: 1.0, cd: 6, kind: 'stun', value: 1.1 },
+      { name: 'Fae Blessing', desc: 'Restore 24% of your health.', mult: 0, cd: 9, kind: 'heal', value: 0.24 },
+    ],
+  },
+  swarm: {
+    name: 'Swarm', color: '#b6d94c', color2: '#5a3b2e', glyph: '⁂', affinity: 'plant', hp: 88, power: 12.0,
+    abilities: [
+      { name: 'Mandible Bite', desc: 'A fast, vicious chomp.', mult: 1.0, cd: 1.0, kind: 'attack' },
+      { name: 'Venom Spray', desc: 'Corrode and weaken the foe.', mult: 0.95, cd: 5.5, kind: 'debuff', value: 0.3, dur: 5 },
+      { name: 'Chitin Guard', desc: 'Harden your shell into a shield.', mult: 0, cd: 9.5, kind: 'shield', value: 0.34 },
+    ],
+  },
+  gravity: {
+    name: 'Gravity', color: '#6c7bff', color2: '#c7d2ff', glyph: '◈', affinity: 'earth', hp: 100, power: 13.0,
+    abilities: [
+      { name: 'Gravity Fist', desc: 'A crushing downward blow.', mult: 1.05, cd: 1.2, kind: 'attack' },
+      { name: 'Collapse', desc: 'Implode the space around the foe.', mult: 2.1, cd: 4.8, kind: 'attack' },
+      { name: 'Gravity Well', desc: 'Pin the foe under crushing weight.', mult: 1.0, cd: 6.5, kind: 'stun', value: 1.15 },
+    ],
+  },
+  chrono: {
+    name: 'Chrono', color: '#57e6c9', color2: '#fff2a8', glyph: '⧗', affinity: 'light', hp: 86, power: 12.4,
+    abilities: [
+      { name: 'Temporal Slash', desc: 'Strike between one instant and the next.', mult: 1.0, cd: 1.0, kind: 'attack' },
+      { name: 'Chrono Strike', desc: 'A blow that lands before it is thrown.', mult: 1.9, cd: 4.2, kind: 'attack' },
+      { name: 'Time Warp', desc: 'Shield yourself and hasten casts for 4s.', mult: 0, cd: 9, kind: 'haste', value: 0.22, dur: 4 },
+    ],
+  },
+  cosmic: {
+    name: 'Cosmos', color: '#7d5cff', color2: '#8ff0ff', glyph: '✵', affinity: 'air', hp: 90, power: 12.8,
+    abilities: [
+      { name: 'Star Shard', desc: 'A splinter of distant starlight.', mult: 1.0, cd: 1.0, kind: 'attack' },
+      { name: 'Dimensional Rift', desc: 'Tear open a fold in space.', mult: 2.0, cd: 4.3, kind: 'attack' },
+      { name: 'Warp Step', desc: 'Slip sideways in space: shield and haste.', mult: 0, cd: 9.5, kind: 'haste', value: 0.25, dur: 4 },
+    ],
+  },
+  origin: {
+    name: 'Origin', color: '#ffe9a8', color2: '#8fffc4', glyph: '☼', affinity: 'life', hp: 98, power: 13.6,
+    abilities: [
+      { name: 'Spark of Being', desc: 'Ignite the first flicker of existence.', mult: 1.05, cd: 1.1, kind: 'attack' },
+      { name: 'Shaping Word', desc: 'Speak a new law into the world.', mult: 2.15, cd: 4.8, kind: 'attack' },
+      { name: 'Genesis', desc: 'Heal 20% and shield 20%.', mult: 0, cd: 10, kind: 'sanctuary', value: 0.2 },
+    ],
+  },
+  ruin: {
+    name: 'Ruin', color: '#ff4d6d', color2: '#2b1b3d', glyph: '☄', affinity: 'death', hp: 92, power: 14.2,
+    abilities: [
+      { name: 'Oblivion Strike', desc: 'A blow that erases what it touches.', mult: 1.05, cd: 1.15, kind: 'attack' },
+      { name: 'Ruinous Blast', desc: 'Unmake a portion of the battlefield.', mult: 2.25, cd: 5.0, kind: 'attack' },
+      { name: 'Entropy Field', desc: 'Weaken the foe\'s attacks for 5s.', mult: 1.2, cd: 7.5, kind: 'debuff', value: 0.3, dur: 5 },
+    ],
+  },
+  equilibrium: {
+    name: 'Equilibrium', color: '#f5e6b3', color2: '#9ad0ff', glyph: '☯', affinity: 'light', hp: 96, power: 13.0,
+    abilities: [
+      { name: 'Balanced Strike', desc: 'A measured blow, perfectly placed.', mult: 1.0, cd: 1.1, kind: 'attack' },
+      { name: 'Karmic Reversal', desc: 'Return harm to its source; heal 55%.', mult: 1.7, cd: 4.5, kind: 'drain', value: 0.55 },
+      { name: 'Equilibrium', desc: 'Restore 18% health and shield 18%.', mult: 0, cd: 10, kind: 'sanctuary', value: 0.18 },
+    ],
+  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -199,6 +272,27 @@ const UNIQUE_DEFS = [
   ['technology', 'Technology', 'tech', 7, '#5ffbf1', 'Ingenuity crystallised. Technology turns the impossible into the next prototype.'],
   ['vision', 'Vision', 'psyche', 8, '#9ad0ff', 'To see every thread. Vision knows the outcome before the first move is made.'],
   ['nightmare', 'Nightmare', 'terror', 9, '#7a5cff', 'The dream that watches back. Nightmare rules the hours before dawn.'],
+];
+
+/* Magical elements: 100 gems each */
+const MAGIC_DEFS = [
+  ['magic', 'Magic', 'arcane', 100, '#a56bff', '#ff9ff3', 'The hidden current beneath reality. Magic bends the impossible into a spoken word.'],
+  ['fairy', 'Fairy', 'fae', 100, '#ff9ad5', '#fff0b8', 'A giggle in the twilight garden. Fairy charms the heart and dances on starlight.'],
+  ['bug', 'Bug', 'swarm', 100, '#b6d94c', '#5a3b2e', 'Small, countless and relentless. Bug proves that the swarm outlasts the giant.'],
+];
+
+/* Legendary elements: 800 Essency each */
+const LEGENDARY_DEFS = [
+  ['gravity', 'Gravity', 'gravity', 800, '#6c7bff', '#c7d2ff', 'The invisible hand that gathers the stars. Gravity pulls all things toward their center.'],
+  ['time', 'Time', 'chrono', 800, '#57e6c9', '#fff2a8', 'The river that only flows forward. Time remembers every beginning and every ending.'],
+  ['space', 'Space', 'cosmic', 800, '#7d5cff', '#8ff0ff', 'The endless room between worlds. Space is the canvas on which every star is painted.'],
+];
+
+/* Transcendental elements: 1,500 Essency each */
+const TRANSCENDENTAL_DEFS = [
+  ['creation', 'Creation', 'origin', 1500, '#ffe9a8', '#8fffc4', 'The first word that became a world. Creation turns nothing into everything.'],
+  ['destruction', 'Destruction', 'ruin', 1500, '#ff4d6d', '#2b1b3d', 'The final note of every song. Destruction clears the board for what comes next.'],
+  ['balance', 'Balance', 'equilibrium', 1500, '#f5e6b3', '#9ad0ff', 'The still point between all extremes. Balance holds creation and destruction in perfect measure.'],
 ];
 
 /* ------------------------------------------------------------------ */
@@ -393,7 +487,7 @@ const APEX_FUSIONS = [
   ['requiem', 'dirge', 'Funeral', 'death'],
   ['dirge', 'cycle', 'Rebirth', 'life'],
   ['cycle', 'dawn', 'Ouroboros', 'life'],
-  ['cycle', 'genesis', 'Creation', 'life'],
+  ['cycle', 'genesis', 'Genesis Prime', 'life'],
   ['genesis', 'void', 'Cosmos', 'light'],
   ['genesis', 'harmony', 'Worldsong', 'life'],
   ['genesis', 'forge', 'Golem', 'earth'],
@@ -429,7 +523,7 @@ export const ALL_ELEMENTS = [];
 export const ELEMENT_MAP = new Map();
 export const RECIPES = new Map(); // "a+b" sorted -> element
 
-const TIER_ORDER = { starter: 0, shop1: 1, shop2: 2, shop3: 3, unique: 4, fusion: 5, apex: 6, uniqueFusion: 7 };
+const TIER_ORDER = { starter: 0, shop1: 1, shop2: 2, shop3: 3, unique: 4, magic: 5, legendary: 6, transcendental: 7, fusion: 8, apex: 9, uniqueFusion: 10 };
 
 export const CATEGORIES = [
   { key: 'starter', label: 'Starter Elements', desc: 'Your first bond. Choose one to begin your journey.' },
@@ -437,6 +531,9 @@ export const CATEGORIES = [
   { key: 'shop2', label: 'Greater Elements', desc: '500 Essency each' },
   { key: 'shop3', label: 'Prime Elements', desc: '700 Essency each' },
   { key: 'unique', label: 'Unique Elements', desc: '500 Essency + 1 to 9 Gems' },
+  { key: 'magic', label: 'Magical Elements', desc: '100 Gems each' },
+  { key: 'legendary', label: 'Legendary Elements', desc: '800 Essency each' },
+  { key: 'transcendental', label: 'Transcendental Elements', desc: '1,500 Essency each' },
   { key: 'fusion', label: 'Fusion Elements', desc: 'Created in the Fusion Forge' },
   { key: 'uniqueFusion', label: 'Unique Fusions', desc: 'Unique elements fused with base elements' },
   { key: 'apex', label: 'Apex Elements', desc: 'Fusion elements fused into legends' },
@@ -504,6 +601,18 @@ for (const [id, name, tier, cost, school, desc] of BASE_DEFS) {
 for (const [id, name, school, gems, color, desc] of UNIQUE_DEFS) {
   addElement({ id, name, tier: 'unique', school, cost: 500, gems, color, color2: SCHOOLS[school].color2, desc, hpBonus: 18, powerBonus: 4 });
 }
+// Magical (100 gems)
+for (const [id, name, school, gems, color, color2, desc] of MAGIC_DEFS) {
+  addElement({ id, name, tier: 'magic', school, cost: 0, gems, color, color2, desc, hpBonus: 22, powerBonus: 5 });
+}
+// Legendary (800 Essency)
+for (const [id, name, school, cost, color, color2, desc] of LEGENDARY_DEFS) {
+  addElement({ id, name, tier: 'legendary', school, cost, gems: 0, color, color2, desc, hpBonus: 28, powerBonus: 6.5 });
+}
+// Transcendental (1,500 Essency)
+for (const [id, name, school, cost, color, color2, desc] of TRANSCENDENTAL_DEFS) {
+  addElement({ id, name, tier: 'transcendental', school, cost, gems: 0, color, color2, desc, hpBonus: 34, powerBonus: 8 });
+}
 // Base fusions
 for (const [a, b, name, school, desc] of BASE_FUSIONS) {
   const A = ELEMENT_MAP.get(a), B = ELEMENT_MAP.get(b);
@@ -546,7 +655,7 @@ export function findRecipe(a, b) { return RECIPES.get(recipeKey(a, b)) || null; 
 export function getElement(id) { return ELEMENT_MAP.get(id) || null; }
 
 export const ELEMENT_COUNT = ALL_ELEMENTS.length;
-export const PURCHASABLE = ALL_ELEMENTS.filter(e => ['starter', 'shop1', 'shop2', 'shop3', 'unique'].includes(e.tier));
+export const PURCHASABLE = ALL_ELEMENTS.filter(e => ['starter', 'shop1', 'shop2', 'shop3', 'unique', 'magic', 'legendary', 'transcendental'].includes(e.tier));
 export const FUSION_ELEMENTS = ALL_ELEMENTS.filter(e => ['fusion', 'uniqueFusion', 'apex'].includes(e.tier));
 
 /* ------------------------------------------------------------------ */

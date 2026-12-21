@@ -374,10 +374,10 @@ export class Game {
       kind: 'shop',
       kicker: 'ESSENCE SHOP',
       title: 'Bind new elements',
-      subtitle: 'Spend Essency on element bonds and Gems on Unique elements. Elements are permanent — once bound, they are never lost.',
+      subtitle: 'Spend Essency on element bonds and Gems on Unique and Magical elements. Elements are permanent — once bound, they are never lost.',
       body: UI.shopBody(this.state),
       wide: true,
-      footer: `<span>Essency: ${UI.fmt(this.state.essence)} · Gems: ${UI.fmt(this.state.gems)}</span><span>Starter 150 · Lesser 300 · Greater 500 · Prime 700 · Unique 500 + 1–9 Gems</span>`,
+      footer: `<span>Essency: ${UI.fmt(this.state.essence)} · Gems: ${UI.fmt(this.state.gems)}</span><span>Lesser 300 · Greater 500 · Prime 700 · Unique 500 + Gems · Magical 100 Gems · Legendary 800 · Transcendental 1,500</span>`,
     });
   }
 
@@ -523,7 +523,7 @@ export class Game {
     if (!el) return;
     const st = this.state;
     if (st.owned.includes(id)) { this.toast(`${el.name} is already bound`, 'bad'); return; }
-    if (!['starter', 'shop1', 'shop2', 'shop3', 'unique'].includes(el.tier)) {
+    if (!['starter', 'shop1', 'shop2', 'shop3', 'unique', 'magic', 'legendary', 'transcendental'].includes(el.tier)) {
       this.toast('Forge fusion elements in the Fusion Forge', 'bad');
       return;
     }
@@ -643,7 +643,7 @@ export class Game {
     else if (r < 0.78) pool = basePool;
     else if (r < 0.93) pool = D.FUSION_ELEMENTS.filter(e => e.tier === 'fusion');
     else if (r < 0.975) pool = D.FUSION_ELEMENTS.filter(e => e.tier === 'apex');
-    else pool = D.ALL_ELEMENTS.filter(e => e.tier === 'unique' || e.tier === 'uniqueFusion');
+    else pool = D.ALL_ELEMENTS.filter(e => ['unique', 'uniqueFusion', 'magic', 'legendary', 'transcendental'].includes(e.tier));
     return pick(pool.length ? pool : basePool);
   }
 
