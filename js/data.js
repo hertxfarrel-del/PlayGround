@@ -886,6 +886,16 @@ export const RARITIES = {
 /* ------------------------------------------------------------------ */
 /*  Arena rivals (AI-controlled rival holders)                         */
 /* ------------------------------------------------------------------ */
+/* Difficulty tiers for elite rivals. Each tier makes the rival tougher,  */
+/* hits harder, casts faster and chooses its abilities more intelligently. */
+export const RIVAL_DIFFICULTY = {
+  1: { label: 'Elite', color: '#ffd166', hp: 1.10, atk: 1.06, telegraph: 0.90, gap: 0.90, smart: 0.20 },
+  2: { label: 'Champion', color: '#ff9f5b', hp: 1.15, atk: 1.10, telegraph: 0.85, gap: 0.85, smart: 0.30 },
+  3: { label: 'Ascendant', color: '#ff7ad9', hp: 1.20, atk: 1.14, telegraph: 0.80, gap: 0.80, smart: 0.40 },
+  4: { label: 'Mythic', color: '#c48bff', hp: 1.27, atk: 1.18, telegraph: 0.75, gap: 0.75, smart: 0.50 },
+  5: { label: 'Transcendent', color: '#8ff0ff', hp: 1.35, atk: 1.22, telegraph: 0.70, gap: 0.70, smart: 0.60 },
+};
+
 export const RIVALS = [
   { name: 'AshKeeper', title: 'Ember Duelist', element: 'inferno', rating: 940, tag: 'Online' },
   { name: 'TidalFox', title: 'Wavecaller', element: 'tide', rating: 1010, tag: 'Online' },
@@ -899,6 +909,12 @@ export const RIVALS = [
   { name: 'PrismHawk', title: 'Apex Holder', element: 'prismatic', rating: 1500, tag: 'Online' },
   { name: 'GlacierMoth', title: 'Frost Sovereign', element: 'glacier', rating: 1580, tag: 'In arena' },
   { name: 'PhoenixSage', title: 'Eternal Champion', element: 'solaris', rating: 1670, tag: 'Online' },
+  /* Elite rivals — harder foes with difficulty modifiers */
+  { name: 'VoidMonarch', title: 'Abyss Sovereign', element: 'blackstar', rating: 1760, tag: 'Online', difficulty: 1 },
+  { name: 'ChronoEmpress', title: 'Mistress of Moments', element: 'chronomancy', rating: 1880, tag: 'In arena', difficulty: 2 },
+  { name: 'StarForger', title: 'Worldsmith', element: 'creation', rating: 2010, tag: 'Online', difficulty: 3 },
+  { name: 'RuinSovereign', title: 'The Unmaker', element: 'cataclysm', rating: 2150, tag: 'In arena', difficulty: 4 },
+  { name: 'EternalArbiter', title: 'Keeper of Equilibrium', element: 'balance', rating: 2300, tag: 'Online', difficulty: 5 },
 ];
 
 /* ------------------------------------------------------------------ */

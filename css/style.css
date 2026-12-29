@@ -569,15 +569,27 @@ select.field option { background: #0b1224; }
 
 .arena-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .85fr); gap: 16px; align-items: start; }
 .rival-list { display: flex; flex-direction: column; gap: 7px; }
+.arena-layout .rival-list { max-height: 426px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; scrollbar-color: rgba(255,210,122,.35) transparent; }
 .rival {
   display: flex; align-items: center; gap: 10px; padding: 9px 10px;
   border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.025);
   transition: .16s;
 }
 .rival:hover { border-color: rgba(255,210,122,.32); background: rgba(255,210,122,.04); }
+.rival.elite {
+  border-color: color-mix(in srgb, var(--tc) 30%, var(--line));
+  background: linear-gradient(120deg, color-mix(in srgb, var(--tc) 8%, transparent), rgba(255,255,255,.02));
+}
+.rival.elite:hover { border-color: color-mix(in srgb, var(--tc) 65%, transparent); background: linear-gradient(120deg, color-mix(in srgb, var(--tc) 13%, transparent), rgba(255,255,255,.03)); }
 .rival .orb { width: 38px; height: 38px; font-size: 14px; }
 .rival .rv-info { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
-.rival .rv-info b { font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.rival .rv-info b { font-size: 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; row-gap: 2px; }
+.threat-tag {
+  flex: none; font-size: 7px; font-weight: 700; letter-spacing: .12em; line-height: 1.3;
+  padding: 2px 5px; border-radius: 4px; text-transform: uppercase;
+  color: var(--tc); border: 1px solid color-mix(in srgb, var(--tc) 45%, transparent);
+  background: color-mix(in srgb, var(--tc) 12%, transparent);
+}
 .rival .rv-info small { font-size: 8.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .online-dot { width: 5px; height: 5px; border-radius: 50%; background: #6bff9e; box-shadow: 0 0 6px #6bff9e; flex: none; }
 .online-dot.arena { background: #ffb347; box-shadow: 0 0 6px #ffb347; }
@@ -897,8 +909,8 @@ body.modal-open #world-labels { opacity: 0; pointer-events: none; }
   #loadout { width: 210px; }
   .battle-side { width: 170px; }
   .ability-btn { width: 128px; }
-  .arena-layout { grid-template-columns: 1fr; }
-  .fusion-layout { grid-template-columns: 1fr; }
+  .arena-layout { grid-template-columns: minmax(0, 1fr); }
+  .fusion-layout { grid-template-columns: minmax(0, 1fr); }
   .fusion-list { max-height: 320px; }
 }
 @media (max-width: 760px) {
@@ -994,6 +1006,7 @@ body.modal-open #world-labels { opacity: 0; pointer-events: none; }
   .forge-slots { gap: 6px; }
   .slot { width: 80px; }
   .arena-rank .ar-info b { font-size: 18px; }
+  .qm-hint { display: none; }
   .rival .btn.sm { padding: 6px 8px; font-size: 8px; }
   .battle-top { top: 42px; }
   .fighter-card .orb.small { display: none; }

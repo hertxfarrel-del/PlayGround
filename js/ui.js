@@ -334,14 +334,18 @@ export function arenaBody(state, rivals) {
   const rivalRows = rivals.map(r => {
     const el = D.getElement(r.element);
     const diff = r.rating - state.rank;
-    return `<div class="rival">
+    const tier = r.difficulty ? D.RIVAL_DIFFICULTY[r.difficulty] : null;
+    const badge = tier
+      ? `<span class="threat-tag" style="--tc:${tier.color}" title="Tougher stats, faster casts and smarter tactics">${esc(tier.label)}</span>`
+      : '';
+    return `<div class="rival ${tier ? 'elite' : ''}" ${tier ? `style="--tc:${tier.color}"` : ''}>
       ${orb(el)}
       <div class="rv-info">
-        <b>${esc(r.name)} <i class="online-dot ${r.tag === 'In arena' ? 'arena' : ''}" title="${esc(r.tag)}"></i></b>
+        <b>${esc(r.name)} <i class="online-dot ${r.tag === 'In arena' ? 'arena' : ''}" title="${esc(r.tag)}"></i>${badge}</b>
         <small>${esc(r.title)} · ${esc(el.name)} · ${schoolOf(el).name} school</small>
       </div>
       <div class="rv-rating"><b>${fmt(r.rating)}</b><small>${diff > 0 ? '+' : ''}${fmt(diff)} RATING</small></div>
-      <button class="btn sm gold" data-action="challenge" data-id="${esc(r.name)}">Duel</button>
+      <button class="btn sm ${tier ? 'violet' : 'gold'}" data-action="challenge" data-id="${esc(r.name)}">Duel</button>
     </div>`;
   }).join('');
 
@@ -375,10 +379,10 @@ export function arenaBody(state, rivals) {
     </div>
     <div class="arena-layout">
       <div>
-        <button class="btn gold block" data-action="quick-match" style="margin-bottom:12px">${icon('i-sword')} Quick Match <span style="opacity:.7;font-weight:500">· nearest-rated holder</span></button>
+        <button class="btn gold block" data-action="quick-match" style="margin-bottom:12px">${icon('i-sword')} Quick Match <span class="qm-hint" style="opacity:.7;font-weight:500">· nearest-rated holder</span></button>
         <div class="section-head" style="margin-top:0"><h3>Holders online</h3><span><i class="online-dot" style="display:inline-block"></i> ${rivals.length} ready to duel</span></div>
         <div class="rival-list">${rivalRows}</div>
-        <div class="arena-note">Each ranked duel pays <b style="color:var(--cyan)">1–3 Gems</b> and Essency. Wins raise your rating; losses lower it. Forfeiting costs −10 rating. Element advantage applies in the arena too.</div>
+        <div class="arena-note">Each ranked duel pays <b style="color:var(--cyan)">1–3 Gems</b> and Essency. Wins raise your rating; losses lower it. Forfeiting costs −10 rating. Element advantage applies in the arena too. <b style="color:#ffd9a8">Elite rivals</b> at the top of the ladder have tougher stats, faster casts and smarter tactics.</div>
       </div>
       <div>
         <div class="section-head" style="margin-top:2px"><h3>Leaderboard</h3><span>Season I · Public Arena</span></div>
@@ -457,6 +461,7 @@ export function helpBody(state) {
   <div class="section-head"><h3>Public Arena</h3><span>Fight other holders</span></div>
   <ul class="help-list">
     <li>Challenge rival holders or use <b>Quick Match</b> to face the nearest-rated holder. Wins pay Essency, <b>1–3 Gems</b> and rating; losses cost rating.</li>
+    <li><b>Elite rivals</b> sit at the top of the arena ladder (1,760+ rating). They have tougher stats, faster cast times and smarter ability choices — bring a strong element and use shields and stuns well.</li>
     <li>Climb from Bronze through Gold, Platinum, Diamond, Master and Legend.</li>
   </ul>
   <div class="section-head"><h3>Controls</h3><span>Realm &amp; arena</span></div>
