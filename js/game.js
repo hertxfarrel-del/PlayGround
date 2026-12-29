@@ -463,29 +463,18 @@ export class Game {
     });
   }
 
-  pickRivals(n = 6) {
-    const sorted = [...D.RIVALS].sort((a, b) => Math.abs(a.rating - this.state.rank) - Math.abs(b.rating - this.state.rank));
-    const chosen = sorted.slice(0, Math.max(1, n - 2));
-    const above = sorted.find(r => r.rating > this.state.rank + 80);
-    const below = sorted.find(r => r.rating < this.state.rank - 60);
-    for (const r of [below, above]) {
-      if (r && !chosen.includes(r) && chosen.length < n) chosen.push(r);
-    }
-    for (const r of sorted) {
-      if (chosen.length >= n) break;
-      if (!chosen.includes(r)) chosen.push(r);
-    }
-    return chosen.slice(0, n).sort((a, b) => a.rating - b.rating);
+  pickRivals() {
+    return [...D.RIVALS].sort((a, b) => b.rating - a.rating);
   }
 
   openArena(keepRivals = false) {
     this.detailId = null;
-    if (!keepRivals || !this.arenaRivals) this.arenaRivals = this.pickRivals(6);
+    if (!keepRivals || !this.arenaRivals) this.arenaRivals = this.pickRivals();
     this.openPanel({
       kind: 'arena',
       kicker: 'PUBLIC ARENA',
       title: 'Duel other holders',
-      subtitle: 'Ranked duels against rival holders. Read their telegraph, exploit element advantage and climb the leaderboard.',
+      subtitle: 'Ranked duels against rival holders. Read their telegraph, exploit element advantage and climb the leaderboard. Elite rivals fight tougher, cast faster and choose their abilities more wisely.',
       body: UI.arenaBody(this.state, this.arenaRivals),
       wide: true,
       footer: '<span><i class="live-dot" style="position:static;display:inline-block;margin-right:6px"></i>Arena is live · Quick Match finds a holder near your rating</span><span>Season I</span>',

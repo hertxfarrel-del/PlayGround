@@ -22,6 +22,8 @@ export class Battle {
     this.mode = setup.mode;
     this.rarity = setup.rarity || null;
     this.rival = setup.rival || null;
+    this.difficulty = this.rival?.difficulty ? D.RIVAL_DIFFICULTY[this.rival.difficulty] : null;
+    this.mods = this.difficulty || { hp: 1, atk: 1, telegraph: 1, gap: 1, smart: 0 };
     this.enemyName = setup.enemyName;
     this.scale = setup.scale;
     this.adv = D.advantageBetween(this.playerEl, this.enemyEl);
@@ -39,15 +41,15 @@ export class Battle {
 
   start() {
     const pHp = Math.round(this.playerEl.hp + 36);
-    const eHp = Math.round((this.enemyEl.hp + 36) * this.scale * (this.mode === 'arena' ? 1.04 : 1));
+    const eHp = Math.round((this.enemyEl.hp + 36) * this.scale * (this.mode === 'arena' ? 1.04 : 1) * this.mods.hp);
     this.player = {
       hp: pHp, maxHp: pHp, shield: 0, atk: this.playerEl.power,
       cds: [0, 0, 0], buff: 0, buffT: 0, hasteT: 0, stunT: 0, weakenT: 0,
     };
     this.enemy = {
-      hp: eHp, maxHp: eHp, shield: 0, atk: this.enemyEl.power * this.scale,
+      hp: eHp, maxHp: eHp, shield: 0, atk: this.enemyEl.power * this.scale * this.mods.atk,
       cds: [0, 0, 0], buff: 0, buffT: 0, hasteT: 0, stunT: 0, weakenT: 0,
-      next: 1.55, telegraph: null,
+      next: 1.55 * this.mods.gap, telegraph: null,
     };
 
     this.game.world.startBattle(this.playerEl, this.enemyEl, { arena: this.mode === 'arena' });
@@ -59,7 +61,8 @@ export class Battle {
     this.game.audio.battleStart(this.mode === 'arena');
 
     if (this.mode === 'arena') {
-      this.addLog(`Ranked duel: ${this.enemyName} (${this.rival.rating}) steps into the arena.`);
+      const tier = this.difficulty ? ` · ${this.difficulty.label} rival` : '';
+      this.addLog(`Ranked duel: ${this.enemyName} (${this.rival.rating}${tier}) steps into the arena.`);
     } else {
       this.addLog(`${this.rarity.label} ${this.enemyEl.name} emerges from the Wild Rift.`);
     }
@@ -99,7 +102,7 @@ export class Battle {
 
     if (this.mode === 'arena') {
       g.battleModeLabel.textContent = 'PUBLIC ARENA';
-      g.battleSubLabel.textContent = `Ranked duel · ${this.enemyName} · ${this.rival.rating} rating`;
+      g.battleSubLabel.textContent = `Ranked duel · ${this.enemyName} · ${this.rival.rating} rating${this.difficulty ? ` · ${this.difficulty.label}` : ''}`;
       g.fcVsTag.textContent = 'RANKED';
     } else {
       g.battleModeLabel.textContent = 'WILD RIFT';
@@ -229,8 +232,9 @@ export class Battle {
 
   beginTelegraph() {
     const ability = this.chooseEnemyAbility();
-    this.enemy.telegraph = { ability, t: 0.95, total: 0.95 };
-    this.enemy.next = rand(2.1, 2.9);
+    const tele = 0.95 * this.mods.telegraph;
+    this.enemy.telegraph = { ability, t: tele, total: tele };
+    this.enemy.next = rand(2.1, 2.9) * this.mods.gap;
     this.game.world.playTelegraph('enemy');
     this.game.audio.telegraph();
     this.addLog(`${this.enemyName} begins casting ${ability.name}.`, 'bad');
@@ -256,11 +260,15 @@ export class Battle {
 
   chooseEnemyAbility() {
     const list = this.enemyAbilities;
+    const smart = this.mods.smart || 0;
     const healIdx = list.findIndex(a => ['heal', 'shield', 'sanctuary', 'drain'].includes(a.kind));
-    if (this.enemy.hp < this.enemy.maxHp * 0.45 && healIdx >= 0 && Math.random() < 0.6) return list[healIdx];
+    const healAt = 0.45 + smart * 0.12;
+    if (this.enemy.hp < this.enemy.maxHp * healAt && healIdx >= 0 && Math.random() < 0.6 + smart * 0.5) return list[healIdx];
     const r = Math.random();
-    if (r < 0.48) return list[0];
-    if (r < 0.82) return list[1] || list[0];
+    const firstCut = 0.48 - smart * 0.22;
+    const secondCut = 0.82 - smart * 0.12;
+    if (r < firstCut) return list[0];
+    if (r < secondCut) return list[1] || list[0];
     return list[2] || list[0];
   }
 
