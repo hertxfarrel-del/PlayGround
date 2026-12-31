@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Elemental Realm</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="game"></div><div id="vignette"></div>
+<div id="topbar" class="hidden">
+  <div class="brand"><span>◇</span> ELEMENTAL REALM</div>
+  <div class="resources"><b>● <em id="essences">0</em></b><b>◆ <em id="gems">0</em></b><b>LV <em id="level">1</em></b></div>
+</div>
+<section id="screen-start" class="screen active">
+  <canvas id="title-fx"></canvas>
+  <div class="start-mark"><div class="sigil">E</div><small>THE FIRST AWAKENING</small></div>
+  <h1><span>ELEMENTAL</span><strong>REALM</strong></h1>
+  <button class="primary" id="startBtn">COMENZAR <i>›</i></button>
+  <div class="edition">AETHER · CHRONICLES</div>
+</section>
+<section id="screen-create" class="screen">
+  <div class="panel creator">
+    <small class="eyebrow">FORJA TU DESTINO</small><h2>Elige a tu <span>guerrero</span></h2>
+    <div class="gender" id="genderPick"><button data-gender="M" class="selected">♂<small>GUERRERO</small></button><button data-gender="F">♀<small>GUERRERA</small></button></div>
+    <label>NOMBRE DEL CAMPEÓN</label><input id="nameInput" maxlength="14" value="Aevor" placeholder="Tu nombre">
+    <label>ELEMENTO INICIAL</label>
+    <div class="elements" id="elementPick">
+      <button data-element="Fuego" class="selected"><b>♨</b><span>FUEGO</span></button><button data-element="Agua"><b>◉</b><span>AGUA</span></button><button data-element="Planta"><b>♣</b><span>PLANTA</span></button>
+    </div>
+    <button class="primary" id="createBtn">DESPERTAR <i>›</i></button>
+  </div>
+  <div id="preview3d"></div>
+</section>
+<section id="screen-menu" class="screen">
+  <aside id="character3d"></aside><div class="menu-title"><small>REFUGIO DE AETHER</small><h2 id="heroTitle">Aevor</h2><div id="heroElement">FUEGO · LV 1</div></div>
+  <nav class="mainnav">
+    <button data-view="map"><i>⌖</i><b>MAPA</b><small>BOSQUE EUTANIO</small></button>
+    <button data-view="codex"><i>◈</i><b>CÓDEX</b><small>INVENTARIO</small></button>
+    <button data-view="shop"><i>⚑</i><b>THE AVTHER</b><small>TIENDA</small></button>
+    <button data-view="fusion"><i>✣</i><b>THE ALQUINST</b><small>FUSIONES</small></button>
+    <button data-view="training"><i>✦</i><b>ENTRENAMIENTO</b><small>MEJORAS</small></button>
+    <button data-view="battleground"><i>⚔</i><b>BATTLEGROUNDS</b><small>25 JEFES</small></button>
+  </nav>
+</section>
+<section id="screen-view" class="screen"><header class="viewhead"><button id="backBtn">‹</button><div><small>ELEMENTAL REALM</small><h2 id="viewTitle">MAPA</h2></div></header><div id="viewContent"></div></section>
+<div id="battle" class="screen"><div id="battleScene"></div><div class="battle-ui"><div class="fighter-info left"><b id="playerName">Aevor</b><div class="hp"><i id="playerHp"></i></div></div><div class="fighter-info right"><b id="enemyName">Deadpi</b><div class="hp"><i id="enemyHp"></i></div></div></div><div id="battleLog">EL COMBATE HA COMENZADO</div><div class="attacks" id="attacks"></div><button id="leaveBattle" class="leave">×</button></div>
+<script src="game.js"></script>
+</body></html>
