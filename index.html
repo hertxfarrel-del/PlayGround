@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c101b" />
+  <title>Crónicas Elementales — Arena de los 25</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <main id="welcome" class="welcome-screen">
+      <div class="welcome-glow"></div>
+      <header class="brand"><div class="brand-mark">✦</div><span>CRÓNICAS <b>ELEMENTALES</b></span></header>
+      <section class="welcome-copy">
+        <p class="eyebrow">✧　UN MUNDO EN EQUILIBRIO FRÁGIL　✧</p>
+        <h1>Tu leyenda<br>comienza <em>ahora.</em></h1>
+        <p class="intro">Elige tu esencia. Domina las cartas. Enfrenta a los 25 guardianes de la arena.</p>
+        <div class="setup-card">
+          <label class="field-label" for="heroName">¿Cómo te llamas, viajero?</label>
+          <input id="heroName" maxlength="18" placeholder="Tu nombre" value="Aster" />
+          <label class="field-label gender-label">Elige tu guerrero</label>
+          <div class="gender-options">
+            <button class="gender active" data-gender="hombre"><span>⚔</span><strong>Guerrero</strong><small>Él</small></button>
+            <button class="gender" data-gender="mujer"><span>🛡</span><strong>Guardiana</strong><small>Ella</small></button>
+          </div>
+          <label class="field-label">Tu primera afinidad <small>(solo una)</small></label>
+          <div class="starter-options">
+            <button class="starter active" data-element="Fuego"><span class="element-symbol fire">♨</span><strong>Fuego</strong><small>Agresivo · Poder 12</small></button>
+            <button class="starter" data-element="Agua"><span class="element-symbol water">◉</span><strong>Agua</strong><small>Equilibrado · Poder 10</small></button>
+            <button class="starter" data-element="Planta"><span class="element-symbol plant">❋</span><strong>Planta</strong><small>Vital · Poder 9</small></button>
+          </div>
+          <button id="beginBtn" class="primary-btn">ENTRAR A LA ARENA <span>→</span></button>
+        </div>
+      </section>
+      <div class="welcome-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="welcome-crystal">✦</div><div class="floating f1">♨</div><div class="floating f2">❋</div><div class="floating f3">◉</div><div class="art-caption">LAS ESENCIAS<br>TE HAN ELEGIDO</div></div>
+      <div class="welcome-bottom">25 GUARDIANES　·　300 AFINIDADES　·　∞ POSIBILIDADES</div>
+    </main>
+
+    <div id="game" class="game-shell hidden">
+      <aside class="sidebar">
+        <div class="brand side-brand"><div class="brand-mark">✦</div><span>CRÓNICAS<br><b>ELEMENTALES</b></span></div>
+        <div class="profile"><div class="avatar" id="avatarMark">A</div><div><strong id="profileName">Aster</strong><small id="profileMeta">Guerrero · Nivel 1</small></div><button id="renameBtn" class="icon-btn" title="Editar nombre">✎</button></div>
+        <div class="wallet"><div><span>✧</span><small>ESENCIA</small><b id="essenceCount">0</b></div><div><span class="gem">◆</span><small>GEMAS</small><b id="gemCount">0</b></div></div>
+        <nav class="main-nav">
+          <p class="nav-caption">TU VIAJE</p>
+          <button class="nav-item active" data-view="arena"><span>◈</span> Arena <i id="navArenaDot"></i></button>
+          <button class="nav-item" data-view="elements"><span>✦</span> Mis elementos <b id="ownedCount">1</b></button>
+          <button class="nav-item fusion-nav" data-view="fusion"><span>⟡</span> Fusión <b>300</b></button>
+          <button class="nav-item" data-view="shop"><span>⌂</span> Tienda</button>
+          <button class="nav-item" data-view="upgrade"><span>⌃</span> Mejoras</button>
+        </nav>
+        <div class="sidebar-progress"><div class="progress-top"><span>GUARDIANES</span><b id="bossProgress">0 / 25</b></div><div class="progress-track"><i id="progressFill"></i></div><small>Cada victoria te acerca al equilibrio.</small></div>
+        <button id="soundBtn" class="sound-btn"><span>◖))</span> Sonido <small>ACTIVADO</small></button>
+      </aside>
+      <main class="main-area">
+        <header class="topbar"><div><div class="crumb">CRÓNICAS <span>/</span> <b id="crumbTitle">ARENA</b></div><h2 id="pageTitle">La Arena Elemental</h2></div><div class="top-right"><div class="streak"><span>✧</span><div><small>RACHA</small><b id="streakCount">0 victorias</b></div></div><div class="top-avatar" id="topAvatar">A</div></div></header>
+        <section id="view-arena" class="view"></section>
+        <section id="view-elements" class="view hidden"></section>
+        <section id="view-fusion" class="view hidden"></section>
+        <section id="view-shop" class="view hidden"></section>
+        <section id="view-upgrade" class="view hidden"></section>
+      </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <div id="modalRoot"></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
