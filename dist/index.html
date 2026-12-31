@@ -29,8 +29,9 @@ body{margin:0;background:#071019;color:#f7f4eb;font-family:Georgia,'Times New Ro
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let state={name:'Kael',gender:'Guerrero',element:'Fuego',ess:120,gem:3,level:1,xp:0,maxXp:100,hp:100,power:12,defeated:[0],owned:['Fuego']};
-let gender='Guerrero',element='Fuego',scene='title',enemy=null,playerHp=100,enemyHp=100,attacking=false,joy={x:0,y:0};
-try{const saved=localStorage.getElementBattleground; if(saved)state=JSON.parse(saved)}catch(e){}
+let gender='Guerrero',element='Fuego',scene='title',enemy=null,playerHp=100,enemyHp=100,attacking=false,activeBattleType=null,activeBattleId=0,joy={x:0,y:0};
+try{const saved=localStorage.getItem('elementalRealmSave'); if(saved){const loaded=JSON.parse(saved);state={...state,...loaded};}}
+catch(e){ }
 function save(){localStorage.setItem('elementalRealmSave',JSON.stringify(state))}
 function showSetup(){scene='setup';$('#title').classList.add('hidden');$('#setup').classList.remove('hidden')}
 function pickGender(el){ $$('.gender .choice').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');gender=el.dataset.g }
@@ -54,8 +55,8 @@ function fuse(name){if(state.ess<200)return notice('Necesitas 200 esencias');sta
 const bosses=[['Farmania','Fuego',20,5],['Anom','Agua',25,5],['Plentia','Planta',30,6],['Hank','Tierra',35,7],['Sadi Ana','Tierra',40,8],['Yun','Energía',45,9],['Olight','Luz',50,10],['Darkor','Oscuridad',55,12],['Malfamia','Suerte',60,13],['Uku','Espíritu',65,15],['Koilichi','Arcoiris',70,16],['Estomgher','Fuerza',80,18],['Polmi','Metal',90,20],['Gear T-999','Tecnología',100,22],['Maki','Gravedad',110,25],['Amamana','Ilusión',120,27],['Monculian','Pesadilla',130,30],['Solnol','Eclipse',140,32],['Akanidabi','Tiempo',150,35],['Posteaspo','Espacio',160,38],['Hexider','Magia',170,40],['Maik','Hada',180,42],['Podion','Hada',180,42],['Tindicter','Bicho',190,45],['AEA','Creación',300,80],['ONO','Destrucción',300,80]];
 function openBattlegrounds(){openPanel(`<h2>BATTLEGROUNDS</h2><div class="grid">${bosses.map((b,i)=>`<div class="card"><h3>${b[0]}</h3><p>Foe de ${b[1]}</p><p>${b[2]} ◈ · ${i>10?'+'+(1+(i>22?5:Math.floor((i-10)/3)))+' ◆':'Rareza '+(i>22?'0.1%':'Media')}</p><button class="btn" style="margin-top:8px;width:100%" onclick="startBattle('boss',${i})">Pelear</button></div>`).join('')}</div>`)}
 function openMap(){scene='map';$$('.screen').forEach(s=>s.classList.add('hidden'));$('#map').classList.remove('hidden');drawMode='map';buildNodes()}
-function buildNodes(){const ns=$('#nodes');ns.innerHTML='';for(let i=1;i<=15;i++){const y=82-(i-1)*(64/14),x=50+Math.sin(i*1.27)*26+(i%2?3:-3);const n=document.createElement('button');n.className='node'+(i===15?' boss':'')+(i>Math.max(...state.defeated)+1?' locked':'');n.style.left=x+'%';n.style.top=y+'%';n.textContent=i===15?'♛':i;n.onclick=()=>{if(n.classList.contains('locked'))return notice('Nivel bloqueado');startBattle('level',i)};ns.appendChild(n)}}
-function startBattle(type,i){closePanel();scene='battle';$$('.screen').forEach(s=>s.classList.add('hidden'));$('#battle').classList.remove('hidden');drawMode='battle';if(type=='level'){let name=i<=5?'Deapdis':i<=10?'Deadtoucher':i<=14?'Dlepidos':'Religious Mantis Cromoplante';enemy={name,power:7+i*2,hp:55+i*15,max:55+i*15};}else{const b=bosses[i];enemy={name:b[0],power:b[3],hp:90+i*20,max:90+i*20,reward:bosses[i],index:i}}playerHp=state.hp;enemyHp=enemy.hp;$('#pname').textContent=state.name.toUpperCase();$('#ename').textContent=enemy.name.toUpperCase();updateBattle();const acts=[[`ATAQUE ${state.element}`,attack],[`ESTALLIDO`,burst],['DEFENDER',defend],['SANAR',heal]];$('#actions').innerHTML=acts.map((a,i)=>`<button class="btn" ${i===3&&!state.heal?'disabled':''} onclick="${a[1].name}()">${a[0]}</button>`).join('')}
+function buildNodes(){const ns=$('#nodes');ns.innerHTML='';for(let i=1;i<=15;i++){const y=82-(i-1)*(64/14),x=50+Math.sin(i*1.27)*26+(i%2?3:-3);const n=document.createElement('button');n.className='node'+(i===15?' boss':'')+(i>Math.max(...state.defeated)+1?' locked':'');n.style.left=x+'%';n.style.top=y+'%';n.textContent=i===15?'♛':i;n.onclick=()=>{if(n.classList.contains('locked'))return notice('Nivel bloqueado');state.defeated.includes(i)||i===1?startBattle('level',i):notice('Nivel bloqueado');};ns.appendChild(n)}}
+function startBattle(type,i){closePanel();scene='battle';activeBattleType=type;activeBattleId=i;$$('.screen').forEach(s=>s.classList.add('hidden'));$('#battle').classList.remove('hidden');drawMode='battle';if(type=='level'){let name=i<=5?'Deapdis':i<=10?'Deadtoucher':i<=14?'Dlepidos':'Religious Mantis Cromoplante';enemy={name,power:7+i*2,hp:55+i*15,max:55+i*15};}else{const b=bosses[i];enemy={name:b[0],power:b[3],hp:90+i*20,max:90+i*20,reward:bosses[i],index:i}}playerHp=state.hp;enemyHp=enemy.hp;$('#pname').textContent=state.name.toUpperCase();$('#ename').textContent=enemy.name.toUpperCase();updateBattle();const acts=[[`ATAQUE ${state.element}`,attack],[`ESTALLIDO`,burst],['DEFENDER',defend],['SANAR',heal]];$('#actions').innerHTML=acts.map((a,i)=>`<button class="btn" ${i===3&&!state.heal?'disabled':''} onclick="${a[1].name}()">${a[0]}</button>`).join('')}
 function updateBattle(){ $('#php').style.width=Math.max(0,playerHp/state.hp*100)+'%';$('#ehp').style.width=Math.max(0,enemyHp/enemy.max*100)+'%';$('#phpText').textContent=Math.max(0,Math.ceil(playerHp))+'/'+state.hp;$('#ehpText').textContent=Math.max(0,Math.ceil(enemyHp))+'/'+enemy.max }
 function floatText(text,side){const f=document.createElement('div');f.className='floattext';f.textContent=text;f.style[side==='p'?'left':'right']=side==='p'?'18%':'18%';f.style.bottom='38%';$('#battle').appendChild(f);setTimeout(()=>f.remove(),1000)}
 function attack(){if(attacking)return;attacking=true;let dmg=state.power+Math.floor(Math.random()*8)+4;enemyHp-=dmg;floatText('-'+dmg,'e');updateBattle();setTimeout(()=>enemyTurn(),650)}
@@ -64,8 +65,20 @@ function defend(){if(attacking)return;attacking=true;playerGuard=true;$('#turnTe
 let playerGuard=false;
 function heal(){if(attacking||!state.heal)return;attacking=true;let v=25+state.level*3;playerHp=Math.min(state.hp,playerHp+v);floatText('+'+v,'p');updateBattle();setTimeout(()=>enemyTurn(),650)}
 function enemyTurn(g){if(enemyHp<=0)return win();attacking=false;$('#turnText').textContent='TURNO ENEMIGO';let dmg=Math.max(2,enemy.power-Math.floor(state.level/2)+Math.floor(Math.random()*5));if(g||playerGuard)dmg=Math.ceil(dmg*.35);playerHp-=dmg;playerGuard=false;floatText('-'+dmg,'p');updateBattle();setTimeout(()=>{attacking=false;$('#turnText').textContent='TU TURNO';if(playerHp<=0)return lose()},650)}
-function win(){attacking=true;let ess=0,xp=0,gems=0;if(scene==='battle'){}
-if(enemy.name==='Deapdis'){ess=20;xp=5}else if(enemy.name==='Deadtoucher'){ess=30;xp=10}else if(enemy.name==='Dlepidos'){ess=35;xp=20;gems=1}else if(enemy.name.includes('Mantis')){ess=50;xp=40;gems=3}else if(enemy.reward){const b=enemy.reward;ess=b[2];gems=enemy.index>10?1+(enemy.index>22?5:Math.floor((enemy.index-10)/3)):0;xp=5+enemy.index*2}
+function win(){attacking=true;let ess=0,xp=0,gems=0;
+if(activeBattleType==='level'){
+ const level=activeBattleId;
+ if(level<=5){ess=20;xp=5}
+ else if(level<=10){ess=30;xp=10}
+ else if(level<=14){ess=35;xp=20;gems=1}
+ else{ess=50;xp=40;gems=3}
+ if(!state.defeated.includes(level)){state.defeated.push(level);if(level<15&&!state.defeated.includes(level+1))state.defeated.push(level+1)}
+}else if(enemy.reward){
+ const b=enemy.reward;
+ ess=b[2];xp=5+enemy.index*2;
+ if(enemy.index>=24){gems=10}
+ else if(enemy.index>=11){gems=1+Math.floor((enemy.index-11)/3)}
+}
 state.ess+=ess;state.gem+=gems;gainXP(xp);save();updateRes();$$('.screen').forEach(s=>s.classList.add('hidden'));$('#battle').classList.remove('hidden');$('#actions').innerHTML=`<div style="text-align:center"><h2 style="color:#e9cf87">VICTORIA</h2><p>+${ess} ◈ · +${xp} XP · +${gems} ◆</p><button class="btn primary" onclick="goHome()">CONTINUAR</button></div>`}
 function lose(){attacking=true;$('#actions').innerHTML=`<div style="text-align:center"><h2>HAS CAÍDO</h2><p>La voluntad elemental te llama de nuevo.</p><button class="btn primary" onclick="goHome()">REGRESAR</button></div>`}
 // 3D-ish canvas scene
